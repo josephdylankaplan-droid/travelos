@@ -4,522 +4,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TravelOS — Global Tourism Intelligence. Discover destinations, tourism opportunities and emerging travel markets.">
 <meta name="theme-color" content="#08111f">
+<meta name="description" content="TravelOS Global Tourism Intelligence Platform">
 <title>TravelOS | Global Tourism Intelligence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 :root{
-  --bg:#08111f;
-  --surface:#101c2e;
-  --surface2:#15243a;
-  --border:rgba(255,255,255,.09);
-  --text:#f4f7fc;
-  --muted:#91a1b8;
-  --mint:#55ddc7;
-  --blue:#79a8ff;
-  --purple:#ad94ff;
-  --gold:#e9c77b;
-  --red:#ff8e91;
+ --bg:#08111f;--surface:#101c2e;--surface2:#16253a;
+ --line:rgba(255,255,255,.09);--text:#f4f7fc;
+ --muted:#91a1b8;--mint:#55ddc7;--blue:#79a8ff;
+ --purple:#ad94ff;--gold:#e9c77b;--red:#ff8e91;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:'DM Sans',sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1200px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:1000;
-  background:rgba(8,17,31,.94);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-}
-.nav{
-  height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-.logo{
-  font:700 25px 'Space Grotesk',sans-serif;
-  letter-spacing:-1.3px;
-}
+a{color:inherit;text-decoration:none}
+.container{width:min(1240px,93%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:rgba(8,17,31,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font:700 25px 'Space Grotesk';letter-spacing:-1px}
 .logo span{color:var(--mint)}
-.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}
+.navlinks{display:flex;gap:23px;color:var(--muted);font-size:13px}
 .navlinks a:hover{color:var(--mint)}
-.nav-button,.primary{
-  border:0;background:var(--mint);color:#071820;
-  padding:12px 17px;border-radius:9px;font-weight:800;
-}
-.hero{padding:90px 0 45px}
-.eyebrow{
-  color:var(--mint);font-size:11px;
-  font-weight:800;letter-spacing:2px;text-transform:uppercase;
-}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif}
-h1{
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.04;letter-spacing:-3px;
-  max-width:850px;margin:20px 0;
-}
-.gradient{
-  background:linear-gradient(90deg,var(--mint),var(--blue));
-  color:transparent;background-clip:text;
-}
+.navbtn,.primary{border:0;background:var(--mint);color:#071820;padding:12px 17px;border-radius:9px;font-weight:800}
+.secondary{border:1px solid var(--line);background:transparent;color:var(--text);padding:11px 15px;border-radius:9px;font-weight:700}
+.hero{padding:76px 0 38px}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);font-weight:800}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-3px;max-width:900px;margin:18px 0}
+.gradient{background:linear-gradient(90deg,var(--mint),var(--blue));color:transparent;background-clip:text}
 .hero p,.muted{color:var(--muted);line-height:1.7}
-.hero p{max-width:660px;font-size:17px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.secondary{
-  padding:12px 17px;border:1px solid var(--border);
-  border-radius:9px;font-weight:700;
-}
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:14px;margin:38px 0 20px;
-}
-.stat,.panel,.destination-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:15px;
-}
-.stat{padding:19px}
-.stat strong{display:block;font:700 27px 'Space Grotesk'}
-.stat span{font-size:12px;color:var(--muted)}
-.section{padding:48px 0}
-.section-heading{
-  display:flex;justify-content:space-between;
-  align-items:end;gap:20px;margin-bottom:23px;
-}
-h2{font-size:31px;margin:8px 0}
-.section-heading p{max-width:650px}
-.panel{padding:20px}
-.map-panel{padding:11px}
-#travel-map{
-  height:510px;width:100%;border-radius:11px;
-  background:#142238;z-index:1;
-}
-.map-caption{padding:12px 7px 2px;color:var(--muted);font-size:11px}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{
-  background:#14243a;color:#fff;
-}
+.hero p{max-width:680px;font-size:16px}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:35px 0}
+.stat,.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stat{padding:18px}
+.stat strong{font:700 27px 'Space Grotesk';display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.section{padding:38px 0;scroll-margin-top:85px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+h2{font-size:30px;margin:7px 0}
+.section-head p{max-width:650px}
+.panel{padding:19px}
+#map{height:490px;width:100%;border-radius:10px;background:#15243a;z-index:1}
+.map-note{font-size:11px;color:var(--muted);padding:12px 5px 0}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#15243a;color:white}
 .leaflet-popup-content{font-family:'DM Sans',sans-serif}
 .leaflet-popup-content a{color:var(--mint);font-weight:700}
-.toolbar{
-  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;
-}
-.search{
-  flex:1;min-width:220px;background:var(--surface);
-  color:white;border:1px solid var(--border);
-  padding:13px 15px;border-radius:9px;outline:none;
-}
-.search:focus{border-color:var(--mint)}
-.filter{
-  background:var(--surface);color:white;
-  border:1px solid var(--border);padding:12px;
-  border-radius:9px;min-width:150px;
-}
-.destination-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
-}
-.destination-card{overflow:hidden;transition:.2s}
-.destination-card:hover{
-  transform:translateY(-4px);border-color:rgba(85,221,199,.5);
-}
-.destination-visual{
-  height:145px;display:flex;align-items:center;
-  justify-content:center;font-size:56px;
-  background:linear-gradient(135deg,#1a4052,#18253e);
-}
-.destination-info{padding:17px}
-.destination-info h3{margin:0 0 7px;font-size:19px}
-.destination-info p{font-size:12px;color:var(--muted);line-height:1.65;min-height:40px}
-.tag{
-  display:inline-block;padding:6px 9px;border-radius:20px;
-  background:rgba(85,221,199,.1);color:var(--mint);
-  font-size:10px;font-weight:800;margin:5px 5px 0 0;
-}
-.card-bottom{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:15px;padding-top:13px;border-top:1px solid var(--border);
-}
-.detail-link{color:var(--mint);font-size:12px;font-weight:800}
-.detail-panel{
-  display:none;margin-top:22px;padding:25px;
-  background:var(--surface2);border:1px solid var(--border);
-  border-radius:15px;
-}
-.detail-panel.active{display:block}
-.detail-top{
-  display:flex;justify-content:space-between;gap:20px;
-  align-items:start;flex-wrap:wrap;
-}
-.detail-top h3{font-size:27px;margin:5px 0}
-.close-btn{
-  background:transparent;border:1px solid var(--border);
-  color:white;border-radius:8px;padding:8px 12px;
-}
-.detail-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin-top:22px;
-}
-.detail-box{
-  padding:17px;background:rgba(0,0,0,.16);
-  border:1px solid var(--border);border-radius:11px;
-}
-.detail-box h4{margin:0 0 9px;font-size:13px;color:var(--mint)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.search,.filter{background:var(--surface);color:white;border:1px solid var(--line);padding:12px 14px;border-radius:9px;outline:none}
+.search{flex:1;min-width:190px}
+.search:focus,.filter:focus{border-color:var(--mint)}
+.filter{min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(85,221,199,.45)}
+.visual{height:125px;display:flex;align-items:center;justify-content:center;font-size:53px;background:linear-gradient(135deg,#1a4052,#18253e)}
+.info{padding:16px}
+.info h3{font-size:18px;margin:7px 0}
+.info p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;color:var(--mint);background:rgba(85,221,199,.1);padding:5px 8px;border-radius:20px}
+.card-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.linkbtn{border:0;background:none;color:var(--mint);font-size:12px;font-weight:800;padding:5px}
+.fav{border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 9px;border-radius:7px}
+.fav.active{color:var(--gold);border-color:var(--gold)}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted)}
+.detail{display:none;margin-top:18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.detail.active{display:block}
+.detail-head{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.detail-head h3{font-size:25px;margin:7px 0}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.detail-box{padding:15px;background:rgba(0,0,0,.16);border:1px solid var(--line);border-radius:10px}
+.detail-box h4{color:var(--mint);font-size:12px;margin:0 0 8px}
 .detail-box p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
-.finder-grid{display:grid;grid-template-columns:1fr auto;gap:10px}
-.finder-grid input{
-  min-width:0;background:#0a1525;border:1px solid var(--border);
-  color:white;padding:14px;border-radius:9px;outline:none;
-}
-.finder-result{margin-top:15px;color:var(--mint);font-size:13px;line-height:1.7}
-.intel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.intel-card{padding:22px}
-.intel-card .icon{font-size:27px}
-.intel-card h3{font-size:17px;margin:14px 0 8px}
-.intel-card p{font-size:12px;color:var(--muted);line-height:1.7}
-.notice{
-  padding:14px 16px;border-left:3px solid var(--gold);
-  background:rgba(233,199,123,.07);
-  color:var(--muted);font-size:12px;line-height:1.7;
-  border-radius:5px;margin-top:20px;
-}
-footer{
-  border-top:1px solid var(--border);
-  padding:35px 0;margin-top:40px;
-  color:var(--muted);font-size:12px;
-}
-.footer-inner{
-  display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:15px;align-items:center;
-}
-.empty{padding:30px;text-align:center;color:var(--muted);display:none}
-@media(max-width:850px){
-  .navlinks{display:none}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .destination-grid{grid-template-columns:repeat(2,1fr)}
-  .intel-grid{grid-template-columns:1fr}
-  #travel-map{height:420px}
-}
-@media(max-width:570px){
-  .hero{padding-top:60px}
-  h1{letter-spacing:-2px}
-  .destination-grid{grid-template-columns:1fr}
-  .detail-grid{grid-template-columns:1fr}
-  .finder-grid{grid-template-columns:1fr}
-  .section-heading{display:block}
-  #travel-map{height:340px}
-  .nav-button{font-size:11px;padding:10px}
-}
+.close{background:transparent;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}
+.finder-input{display:flex;gap:8px;margin-top:15px}
+.finder-input input{flex:1;min-width:0;background:#0a1525;color:white;border:1px solid var(--line);padding:13px;border-radius:9px}
+.output{margin-top:14px;color:var(--mint);font-size:13px;line-height:1.7}
+.opportunity-list{display:grid;gap:10px}
+.opportunity{display:flex;justify-content:space-between;gap:12px;padding:13px;background:rgba(0,0,0,.14);border:1px solid var(--line);border-radius:9px;font-size:12px}
+.score{color:var(--mint);font-weight:800}
+.chart-wrap{height:260px;position:relative}
+.compare-select{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.compare-select select{flex:1;min-width:140px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--mint)}
+.notice{margin-top:18px;padding:13px 15px;border-left:3px solid var(--gold);background:rgba(233,199,123,.06);color:var(--muted);font-size:11px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:35px;color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.navlinks{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}#map{height:410px}}
+@media(max-width:560px){.hero{padding-top:55px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.section-head{display:block}.finder-input{flex-direction:column}#map{height:340px}.navbtn{font-size:11px;padding:10px}}
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container nav">
-    <a href="#" class="logo">Travel<span>OS</span></a>
-    <nav class="navlinks">
-      <a href="#map">Global Map</a>
-      <a href="#destinations">Destinations</a>
-      <a href="#finder">AI Finder</a>
-      <a href="#intelligence">Intelligence</a>
-    </nav>
-    <a href="#destinations" class="nav-button">Explore Platform ↗</a>
-  </div>
+ <div class="container nav">
+  <a class="logo" href="#">Travel<span>OS</span></a>
+  <nav class="navlinks">
+   <a href="#map-section">World Map</a>
+   <a href="#destinations">Destinations</a>
+   <a href="#intelligence">Intelligence</a>
+   <a href="#compare">Compare</a>
+  </nav>
+  <a class="navbtn" href="#destinations">Explore Platform ↗</a>
+ </div>
 </header>
 
 <main>
 <section class="container hero">
-  <div class="eyebrow">Global Tourism Intelligence Platform</div>
-  <h1>Discover where the world is <span class="gradient">travelling next.</span></h1>
-  <p>
-    Explore international destinations, understand tourism markets
-    and discover business opportunities in the global travel economy.
-  </p>
-  <div class="actions">
-    <a class="primary" href="#map">Explore Global Map</a>
-    <a class="secondary" href="#destinations">Discover Destinations</a>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><strong id="destination-count">06</strong><span>Featured destinations</span></div>
-    <div class="stat"><strong>04</strong><span>Illustrative connections</span></div>
-    <div class="stat"><strong>03</strong><span>World regions</span></div>
-    <div class="stat"><strong>24/7</strong><span>Platform access</span></div>
-  </div>
+ <div class="eyebrow">Global Tourism Intelligence Platform</div>
+ <h1>Understand the world of travel. <span class="gradient">Discover what's next.</span></h1>
+ <p>Explore international destinations, compare tourism markets and identify business opportunities in the global travel economy.</p>
+ <div class="actions">
+  <a class="primary" href="#map-section">Explore Global Map</a>
+  <a class="secondary" href="#intelligence">Tourism Intelligence</a>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="total-count">08</strong><span>Destinations in database</span></div>
+  <div class="stat"><strong id="favorite-count">00</strong><span>Your saved destinations</span></div>
+  <div class="stat"><strong>04</strong><span>Example connections</span></div>
+  <div class="stat"><strong>24/7</strong><span>Platform availability</span></div>
+ </div>
 </section>
 
-<section class="container section" id="map">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">Explore geography</div>
-      <h2>Global Travel Map</h2>
-      <p class="muted">Select a destination marker to open its tourism profile.</p>
-    </div>
-  </div>
-  <div class="panel map-panel">
-    <div id="travel-map"></div>
-    <div class="map-caption">
-      Lines represent illustrative international connections, not live flight routes or measured tourist flows.
-      Map data © OpenStreetMap contributors.
-    </div>
-  </div>
+<section class="container section" id="map-section">
+ <div class="section-head">
+  <div><div class="eyebrow">Global geography</div><h2>World Travel Map</h2><p class="muted">Select a marker to explore a destination profile.</p></div>
+ </div>
+ <div class="panel">
+  <div id="map"></div>
+  <div class="map-note">Map connections are illustrative examples, not live flight paths or measured tourist flows. Map tiles © OpenStreetMap contributors.</div>
+ </div>
 </section>
 
 <section class="container section" id="destinations">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">Destination explorer</div>
-      <h2>Explore Destinations</h2>
-      <p class="muted">Search and filter selected destinations. Open any destination to view its profile.</p>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <input class="search" id="search-input" placeholder="Search city or country..." aria-label="Search destinations">
-    <select class="filter" id="region-filter" aria-label="Filter by region">
-      <option value="all">All regions</option>
-      <option value="Asia">Asia</option>
-      <option value="Europe">Europe</option>
-    </select>
-  </div>
-
-  <div class="destination-grid" id="destination-grid"></div>
-  <div class="empty" id="empty-state">No destinations found. Try another search.</div>
-  <div class="detail-panel" id="detail-panel" aria-live="polite"></div>
-</section>
-
-<section class="container section" id="finder">
-  <div class="panel">
-    <div class="eyebrow">Destination discovery tool</div>
-    <h2>TravelOS Destination Finder</h2>
-    <p class="muted">Search by destination, region or travel interest.</p>
-    <div class="finder-grid">
-      <input id="finder-input" placeholder="Try: beaches, Asia, culture, Vietnam...">
-      <button class="primary" id="finder-button">Find destinations</button>
-    </div>
-    <div class="finder-result" id="finder-result" aria-live="polite"></div>
-  </div>
+ <div class="section-head">
+  <div><div class="eyebrow">Explore the world</div><h2>Destination Explorer</h2><p class="muted">Search, filter, save and inspect destination profiles.</p></div>
+  <button class="secondary" id="export-btn">Export CSV ↓</button>
+ </div>
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="Search city, country or interest...">
+  <select class="filter" id="region">
+   <option value="all">All regions</option>
+   <option value="Asia">Asia</option>
+   <option value="Europe">Europe</option>
+  </select>
+  <select class="filter" id="sort">
+   <option value="name">Sort: Name</option>
+   <option value="score">Opportunity score</option>
+  </select>
+  <button class="secondary" id="favorites-only">★ Favorites</button>
+ </div>
+ <div class="grid" id="destination-grid"></div>
+ <div class="empty" id="empty">No destinations found. Try another search.</div>
+ <div class="detail" id="detail" aria-live="polite"></div>
 </section>
 
 <section class="container section" id="intelligence">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">Tourism market research</div>
-      <h2>Tourism Intelligence</h2>
-      <p class="muted">A platform foundation for destination research and travel-market analysis.</p>
-    </div>
+ <div class="section-head">
+  <div><div class="eyebrow">Research workspace</div><h2>Tourism Intelligence</h2><p class="muted">Explore destination themes and example opportunity indicators.</p></div>
+ </div>
+ <div class="two-col">
+  <div class="panel">
+   <div class="eyebrow">Destination research assistant</div>
+   <h3>TravelOS Finder</h3>
+   <p class="muted">Search by destination, region or travel interest.</p>
+   <div class="finder-input">
+    <input id="finder" placeholder="Example: beaches, Asia, culture, Vietnam">
+    <button class="primary" id="find-btn">Analyze</button>
+   </div>
+   <div class="output" id="finder-output">Enter a topic to see matching destinations and research themes.</div>
   </div>
+  <div class="panel">
+   <div class="eyebrow">Opportunity overview</div>
+   <h3>Research Areas</h3>
+   <div class="opportunity-list">
+    <div class="opportunity"><span>Hospitality & accommodation</span><span class="score">Explore</span></div>
+    <div class="opportunity"><span>Local experiences & tours</span><span class="score">Explore</span></div>
+    <div class="opportunity"><span>Wellness & lifestyle travel</span><span class="score">Explore</span></div>
+    <div class="opportunity"><span>Travel technology</span><span class="score">Explore</span></div>
+    <div class="opportunity"><span>Sustainable tourism</span><span class="score">Explore</span></div>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <div class="intel-grid">
-    <div class="panel intel-card">
-      <div class="icon">🌍</div>
-      <h3>Destination Intelligence</h3>
-      <p>Explore destination characteristics, tourism appeal, geography and market positioning.</p>
-    </div>
-    <div class="panel intel-card">
-      <div class="icon">📍</div>
-      <h3>Geographic Connections</h3>
-      <p>View selected cities and illustrative international connections on an interactive map.</p>
-    </div>
-    <div class="panel intel-card">
-      <div class="icon">📈</div>
-      <h3>Business Opportunities</h3>
-      <p>Identify tourism-related business themes for further research and commercial validation.</p>
-    </div>
-  </div>
+<section class="container section">
+ <div class="section-head">
+  <div><div class="eyebrow">Destination indicators</div><h2>Opportunity Index</h2><p class="muted">Illustrative editorial scores for exploring the sample database.</p></div>
+ </div>
+ <div class="panel">
+  <div class="chart-wrap"><canvas id="opportunity-chart"></canvas></div>
+ </div>
+</section>
 
-  <div class="notice">
-    Research note: Destination descriptions and opportunity themes are editorial summaries.
-    This version does not contain live visitor counts, verified investment returns,
-    real-time flight data or an AI research API.
+<section class="container section" id="compare">
+ <div class="section-head">
+  <div><div class="eyebrow">Market comparison</div><h2>Compare Destinations</h2><p class="muted">Compare the profile and opportunity themes of two destinations.</p></div>
+ </div>
+ <div class="panel">
+  <div class="compare-select">
+   <select class="filter" id="compare-a"></select>
+   <select class="filter" id="compare-b"></select>
+   <button class="primary" id="compare-btn">Compare</button>
   </div>
+  <div class="table-wrap" id="comparison"></div>
+ </div>
+</section>
+
+<section class="container section">
+ <div class="panel">
+  <div class="eyebrow">Your workspace</div>
+  <h2>Saved Destinations</h2>
+  <p class="muted">Your favorites are stored in this browser on this device.</p>
+  <div id="saved-list" class="output">No saved destinations yet.</div>
+ </div>
+ <div class="notice">
+  Data transparency: destination descriptions and opportunity scores are illustrative editorial content for this demo. They are not official tourism statistics, investment advice, visitor counts, forecasts or verified commercial returns. Live market research requires reliable external data sources.
+ </div>
 </section>
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <div class="logo">Travel<span>OS</span></div>
-    <div>Global Tourism Intelligence Platform</div>
-    <div>© <span id="year"></span> TravelOS. All rights reserved.</div>
-  </div>
+ <div class="container footer">
+  <div class="logo">Travel<span>OS</span></div>
+  <div>Global Tourism Intelligence Platform</div>
+  <div>© <span id="year"></span> TravelOS</div>
+ </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
 
-const destinations = [
-{
- id:"danang",name:"Da Nang",country:"Vietnam",region:"Asia",
- lat:16.0544,lng:108.2022,emoji:"🏝️",category:"Coastal city",
- description:"A central Vietnamese coastal city known for beaches, nearby heritage sites and a growing visitor economy.",
- tourism:"Beach tourism, food experiences, nature trips and access to Hoi An and central Vietnam.",
- opportunity:"Hospitality services, guided experiences, wellness tourism, food businesses and travel technology.",
- visitor:"International leisure travellers, regional visitors, families and independent travellers.",
- trend:"Potential for experience-led and longer-stay tourism. Market demand should be validated with current local data.",
- tags:["Beach","Food","Nature"]
-},
-{
- id:"bali",name:"Bali",country:"Indonesia",region:"Asia",
- lat:-8.4095,lng:115.1889,emoji:"🌴",category:"Island destination",
- description:"An internationally recognized Indonesian island destination with a broad hospitality and experience economy.",
- tourism:"Beach holidays, culture, wellness, nature, surfing and hospitality experiences.",
- opportunity:"Wellness services, boutique accommodation, sustainable tourism, food and curated experiences.",
- visitor:"International leisure visitors, couples, remote workers and wellness travellers.",
- trend:"Sustainability, quality experiences and visitor distribution beyond the busiest areas are important themes.",
- tags:["Island","Wellness","Culture"]
-},
-{
- id:"bangkok",name:"Bangkok",country:"Thailand",region:"Asia",
- lat:13.7563,lng:100.5018,emoji:"🌆",category:"Global city",
- description:"Thailand's major urban gateway, known for its food culture, heritage, shopping and regional connections.",
- tourism:"City breaks, food tourism, cultural attractions, shopping and regional travel.",
- opportunity:"Food experiences, urban hospitality, cultural tours, events and travel services.",
- visitor:"International city-break visitors, business travellers, families and regional tourists.",
- trend:"Experience-led urban tourism and regional travel connectivity remain relevant market themes.",
- tags:["City","Food","Culture"]
-},
-{
- id:"manila",name:"Manila",country:"Philippines",region:"Asia",
- lat:14.5995,lng:120.9842,emoji:"🌊",category:"City gateway",
- description:"A major metropolitan gateway to the Philippines and its many island and coastal destinations.",
- tourism:"Urban culture, history, food and connections to island destinations.",
- opportunity:"Travel planning, local experiences, hospitality, transport coordination and tour services.",
- visitor:"Domestic travellers, international visitors, diaspora travellers and business visitors.",
- trend:"Gateway services and links to regional destinations are important areas to investigate.",
- tags:["Gateway","Culture","Islands"]
-},
-{
- id:"rome",name:"Rome",country:"Italy",region:"Europe",
- lat:41.9028,lng:12.4964,emoji:"🏛️",category:"Heritage city",
- description:"A major European cultural destination with globally recognized historical sites, architecture and cuisine.",
- tourism:"Cultural heritage, food, museums, architecture and city-break tourism.",
- opportunity:"Specialist cultural tours, food experiences, hospitality and visitor services.",
- visitor:"International leisure visitors, cultural travellers, families and city-break tourists.",
- trend:"Visitor management, quality experiences and travel beyond peak periods are relevant themes.",
- tags:["Heritage","Food","Culture"]
-},
-{
- id:"athens",name:"Athens",country:"Greece",region:"Europe",
- lat:37.9838,lng:23.7275,emoji:"☀️",category:"Mediterranean city",
- description:"A Mediterranean capital combining ancient heritage, urban culture and access to Greek island travel.",
- tourism:"Archaeological heritage, city breaks, food, coastal trips and island connections.",
- opportunity:"Cultural experiences, local food tours, boutique hospitality and island-trip planning.",
- visitor:"International leisure visitors, cultural travellers, cruise visitors and regional tourists.",
- trend:"Combining city stays with coastal and island experiences is a useful market theme.",
- tags:["Mediterranean","Heritage","Coast"]
-}
+const destinations=[
+{id:"danang",name:"Da Nang",country:"Vietnam",region:"Asia",lat:16.0544,lng:108.2022,emoji:"🏝️",type:"Coastal city",score:86,tags:["Beach","Food","Nature","Asia"],description:"A Vietnamese coastal city with beaches, food culture and access to central Vietnam's heritage destinations.",tourism:"Beach holidays, food experiences, nature trips and access to Hoi An.",opportunity:"Boutique hospitality, guided experiences, wellness tourism, food businesses and travel technology.",visitors:"International leisure travellers, regional visitors, families and independent travellers.",trend:"Experience-led tourism and longer stays are themes worth researching.",risks:"Seasonality, competition, weather exposure and local regulatory requirements."},
+{id:"bali",name:"Bali",country:"Indonesia",region:"Asia",lat:-8.4095,lng:115.1889,emoji:"🌴",type:"Island destination",score:89,tags:["Island","Wellness","Nature","Asia"],description:"An internationally recognized island destination with a broad hospitality and experience economy.",tourism:"Beach holidays, culture, wellness, nature, surfing and hospitality.",opportunity:"Wellness services, boutique accommodation, sustainable tourism and curated experiences.",visitors:"International leisure visitors, couples, remote workers and wellness travellers.",trend:"Sustainability and visitor distribution beyond busy areas are relevant themes.",risks:"Infrastructure pressure, environmental challenges, competition and regulation."},
+{id:"bangkok",name:"Bangkok",country:"Thailand",region:"Asia",lat:13.7563,lng:100.5018,emoji:"🌆",type:"Global city",score:88,tags:["City","Food","Culture","Asia"],description:"Thailand's major urban gateway, known for food, heritage, shopping and regional connections.",tourism:"City breaks, food tourism, cultural attractions, shopping and regional travel.",opportunity:"Food experiences, urban hospitality, cultural tours, events and travel services.",visitors:"International city-break visitors, business travellers, families and regional tourists.",trend:"Experience-led urban tourism and regional travel connectivity.",risks:"Intense competition, congestion, operating costs and regulatory requirements."},
+{id:"manila",name:"Manila",country:"Philippines",region:"Asia",lat:14.5995,lng:120.9842,emoji:"🌊",type:"City gateway",score:76,tags:["Gateway","Culture","Islands","Asia"],description:"A major metropolitan gateway to the Philippines and its many island and coastal destinations.",tourism:"Urban culture, history, food and connections to island destinations.",opportunity:"Travel planning, local experiences, hospitality and tour coordination.",visitors:"Domestic travellers, international visitors, diaspora and business visitors.",trend:"Gateway services and links to regional destinations are themes to investigate.",risks:"Traffic, infrastructure differences, competition and operational complexity."},
+{id:"rome",name:"Rome",country:"Italy",region:"Europe",lat:41.9028,lng:12.4964,emoji:"🏛️",type:"Heritage city",score:83,tags:["Heritage","Food","Culture","Europe"],description:"A major European cultural destination with globally recognized historical sites and cuisine.",tourism:"Cultural heritage, food, museums, architecture and city-break tourism.",opportunity:"Specialist cultural tours, food experiences, hospitality and visitor services.",visitors:"International leisure visitors, cultural travellers, families and city-break tourists.",trend:"Visitor management and quality experiences beyond peak periods.",risks:"High competition, seasonality, regulation and high operating costs."},
+{id:"athens",name:"Athens",country:"Greece",region:"Europe",lat:37.9838,lng:23.7275,emoji:"☀️",type:"Mediterranean city",score:81,tags:["Mediterranean","Heritage","Coast","Europe"],description:"A Mediterranean capital combining ancient heritage, urban culture and access to Greek island travel.",tourism:"Archaeological heritage, city breaks, food, coastal trips and island connections.",opportunity:"Cultural experiences, local food tours, boutique hospitality and island-trip planning.",visitors:"International leisure visitors, cultural travellers, cruise visitors and regional tourists.",trend:"Combining city stays with coastal and island experiences.",risks:"Seasonality, water and heat pressures, competition and operating costs."},
+{id:"lisbon",name:"Lisbon",country:"Portugal",region:"Europe",lat:38.7223,lng:-9.1393,emoji:"🚋",type:"Coastal capital",score:84,tags:["City","Coast","Culture","Europe"],description:"A European coastal capital known for historic neighbourhoods, food, culture and ocean access.",tourism:"City breaks, cultural tourism, food, coastal experiences and day trips.",opportunity:"Local experiences, boutique accommodation, food tours and travel services.",visitors:"International city-break visitors, independent travellers and business visitors.",trend:"Neighbourhood experiences and responsible visitor distribution.",risks:"Housing pressure, regulation, competition and cost increases."},
+{id:"da-nang-alt",name:"Tbilisi",country:"Georgia",region:"Asia",lat:41.7151,lng:44.8271,emoji:"🍷",type:"Cultural city",score:78,tags:["Culture","Food","Nature","Asia"],description:"A historic city with a distinctive food culture and access to mountain and wine regions.",tourism:"Culture, food, architecture, wine experiences and regional excursions.",opportunity:"Local tours, food experiences, boutique stays and regional travel planning.",visitors:"Independent travellers, regional visitors, cultural tourists and digital nomads.",trend:"Small-group experiences and regional discovery.",risks:"Geopolitical uncertainty, seasonality, currency volatility and competition."}
 ];
 
-const grid=document.getElementById("destination-grid");
-const detail=document.getElementById("detail-panel");
-const searchInput=document.getElementById("search-input");
-const regionFilter=document.getElementById("region-filter");
+const $=id=>document.getElementById(id);
+let favorites=JSON.parse(localStorage.getItem("travelos-favorites")||"[]");
+let favoritesOnly=false;
 
-function renderDestinations(){
- const query=searchInput.value.toLowerCase().trim();
- const region=regionFilter.value;
- const filtered=destinations.filter(d=>{
-  const matches=(d.name+" "+d.country+" "+d.region+" "+d.tags.join(" ")).toLowerCase().includes(query);
-  return matches && (region==="all" || d.region===region);
+function saveFavorites(){
+ localStorage.setItem("travelos-favorites",JSON.stringify(favorites));
+ $("favorite-count").textContent=String(favorites.length).padStart(2,"0");
+ renderSaved();
+}
+
+function renderCards(){
+ const q=$("search").value.toLowerCase().trim();
+ const region=$("region").value;
+ const sort=$("sort").value;
+ let list=destinations.filter(d=>{
+  const match=(d.name+" "+d.country+" "+d.region+" "+d.tags.join(" ")+" "+d.type).toLowerCase().includes(q);
+  return match&&(region==="all"||d.region===region)&&(!favoritesOnly||favorites.includes(d.id));
  });
+ if(sort==="score")list.sort((a,b)=>b.score-a.score);
+ else list.sort((a,b)=>a.name.localeCompare(b.name));
 
- grid.innerHTML="";
- document.getElementById("empty-state").style.display=filtered.length?"none":"block";
+ $("destination-grid").innerHTML="";
+ $("empty").style.display=list.length?"none":"block";
 
- filtered.forEach(d=>{
+ list.forEach(d=>{
   const card=document.createElement("article");
-  card.className="destination-card";
+  card.className="card";
   card.innerHTML=`
-   <div class="destination-visual">${d.emoji}</div>
-   <div class="destination-info">
-    <span class="eyebrow">${d.region} · ${d.category}</span>
+   <div class="visual">${d.emoji}</div>
+   <div class="info">
+    <div class="eyebrow">${d.region} · ${d.type}</div>
     <h3>${d.name}, ${d.country}</h3>
     <p>${d.description}</p>
-    <div>${d.tags.map(tag=>`<span class="tag">${tag}</span>`).join("")}</div>
-    <div class="card-bottom">
-     <span class="muted" style="font-size:11px">Destination profile</span>
-     <button class="detail-link" data-id="${d.id}">Explore profile →</button>
+    <div class="tags">${d.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <div class="card-actions">
+     <button class="linkbtn" data-open="${d.id}">View full profile →</button>
+     <button class="fav ${favorites.includes(d.id)?"active":""}" data-fav="${d.id}" aria-label="Save favorite">${favorites.includes(d.id)?"★ Saved":"☆ Save"}</button>
     </div>
    </div>`;
-  grid.appendChild(card);
+  $("destination-grid").appendChild(card);
  });
 }
 
-function openDestination(id){
- const d=destinations.find(item=>item.id===id);
+function openProfile(id){
+ const d=destinations.find(x=>x.id===id);
  if(!d)return;
-
- detail.innerHTML=`
-  <div class="detail-top">
-   <div>
-    <div class="eyebrow">${d.region} · ${d.category}</div>
-    <h3>${d.emoji} ${d.name}, ${d.country}</h3>
-    <p class="muted">${d.description}</p>
-   </div>
-   <button class="close-btn" id="close-detail">Close ✕</button>
+ $("detail").innerHTML=`
+  <div class="detail-head">
+   <div><div class="eyebrow">${d.region} · ${d.type}</div><h3>${d.emoji} ${d.name}, ${d.country}</h3><p class="muted">${d.description}</p></div>
+   <button class="close" id="close-detail">Close ✕</button>
   </div>
   <div class="detail-grid">
-   <div class="detail-box">
-    <h4>Tourism Profile</h4>
-    <p>${d.tourism}</p>
-   </div>
-   <div class="detail-box">
-    <h4>Business Opportunities</h4>
-    <p>${d.opportunity}</p>
-   </div>
-   <div class="detail-box">
-    <h4>Visitor Profile</h4>
-    <p>${d.visitor}</p>
-   </div>
-   <div class="detail-box">
-    <h4>Market Trend</h4>
-    <p>${d.trend}</p>
-   </div>
-   <div class="detail-box">
-    <h4>Destination Location</h4>
-    <p>${d.name}, ${d.country}<br>Coordinates: ${d.lat}, ${d.lng}</p>
-   </div>
-   <div class="detail-box">
-    <h4>Research Tags</h4>
-    <p>${d.tags.join(" · ")}</p>
-   </div>
+   <div class="detail-box"><h4>Tourism Profile</h4><p>${d.tourism}</p></div>
+   <div class="detail-box"><h4>Business Opportunities</h4><p>${d.opportunity}</p></div>
+   <div class="detail-box"><h4>Visitor Profile</h4><p>${d.visitors}</p></div>
+   <div class="detail-box"><h4>Market Themes</h4><p>${d.trend}</p></div>
+   <div class="detail-box"><h4>Risks to Research</h4><p>${d.risks}</p></div>
+   <div class="detail-box"><h4>Editorial Opportunity Index</h4><p>${d.score}/100. This is a demo score, not an official market statistic or investment forecast.</p></div>
   </div>`;
-
- detail.classList.add("active");
- document.getElementById("close-detail").addEventListener("click",()=>{
-  detail.classList.remove("active");
- });
- detail.scrollIntoView({behavior:"smooth",block:"nearest"});
- if(window.travelMap){
-  window.travelMap.setView([d.lat,d.lng],5);
- }
+ $("detail").classList.add("active");
+ $("close-detail").onclick=()=>$("detail").classList.remove("active");
+ $("detail").scrollIntoView({behavior:"smooth",block:"nearest"});
+ if(window.travelMap)travelMap.setView([d.lat,d.lng],5);
 }
 
-grid.addEventListener("click",event=>{
- const button=event.target.closest("[data-id]");
- if(button)openDestination(button.dataset.id);
+$("destination-grid").addEventListener("click",e=>{
+ const open=e.target.closest("[data-open]");
+ const fav=e.target.closest("[data-fav]");
+ if(open)openProfile(open.dataset.open);
+ if(fav){
+  const id=fav.dataset.fav;
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  saveFavorites();renderCards();
+ }
 });
-searchInput.addEventListener("input",renderDestinations);
-regionFilter.addEventListener("change",renderDestinations);
 
-document.getElementById("destination-count").textContent=String(destinations.length).padStart(2,"0");
-document.getElementById("year").textContent=new Date().getFullYear();
+["search","region","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderCards));
+$("favorites-only").onclick=()=>{
+ favoritesOnly=!favoritesOnly;
+ $("favorites-only").textContent=favoritesOnly?"★ Show all":"★ Favorites";
+ renderCards();
+};
 
-renderDestinations();
+function renderSaved(){
+ const saved=destinations.filter(d=>favorites.includes(d.id));
+ $("saved-list").innerHTML=saved.length?saved.map(d=>`<button class="linkbtn" data-saved="${d.id}">${d.emoji} ${d.name}, ${d.country} →</button>`).join(" "):"No saved destinations yet.";
+}
+$("saved-list").addEventListener("click",e=>{
+ const b=e.target.closest("[data-saved]");
+ if(b)openProfile(b.dataset.saved);
+});
 
-// Interactive world map
-const travelMap=L.map("travel-map",{scrollWheelZoom:false}).setView([22,35],2);
+$("export-btn").onclick=()=>{
+ const rows=[["City","Country","Region","Category","Editorial Opportunity Score","Tourism Profile","Business Opportunities"]];
+ destinations.forEach(d=>rows.push([d.name,d.country,d.region,d.type,d.score,d.tourism,d.opportunity]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="travelos-destinations.csv";a.click();
+ URL.revokeObjectURL(url);
+};
+
+function runFinder(){
+ const q=$("finder").value.toLowerCase().trim();
+ if(!q){$("finder-output").textContent="Enter a destination or interest first.";return;}
+ const matches=destinations.filter(d=>(d.name+" "+d.country+" "+d.region+" "+d.tags.join(" ")+" "+d.type+" "+d.tourism).toLowerCase().includes(q));
+ const keyword={
+  beach:["danang","bali","athens"],beaches:["danang","bali","athens"],
+  asia:["danang","bali","bangkok","manila"],europe:["rome","athens","lisbon"],
+  culture:["rome","athens","bangkok","tbilisi"],food:["bangkok","rome","tbilisi","danang"],
+  wellness:["bali"],island:["bali","manila"],nature:["danang","bali","tbilisi"]
+ };
+ let results=matches;
+ if(!results.length&&keyword[q])results=destinations.filter(d=>keyword[q].includes(d.id));
+ if(results.length){
+  $("finder-output").innerHTML="<strong>Matching destinations:</strong><br>"+results.map(d=>`${d.emoji} ${d.name}, ${d.country} — ${d.type}`).join("<br>")+"<br><br><span class='muted'>Research themes: "+[...new Set(results.flatMap(d=>d.tags))].join(", ")+"</span>";
+ }else{
+  $("finder-output").textContent="No match in this demo database. Try beaches, Asia, Europe, culture, food, wellness, island or a city name.";
+ }
+}
+$("find-btn").onclick=runFinder;
+$("finder").addEventListener("keydown",e=>{if(e.key==="Enter")runFinder()});
+
+function populateCompare(){
+ ["compare-a","compare-b"].forEach(id=>{
+  $(id).innerHTML=destinations.map(d=>`<option value="${d.id}">${d.name}, ${d.country}</option>`).join("");
+ });
+ $("compare-a").value="danang";
+ $("compare-b").value="bali";
+}
+function compareDestinations(){
+ const a=destinations.find(d=>d.id===$("compare-a").value);
+ const b=destinations.find(d=>d.id===$("compare-b").value);
+ if(!a||!b||a.id===b.id){$("comparison").innerHTML="Choose two different destinations.";return;}
+ const rows=[
+  ["Region",a.region,b.region],
+  ["Destination type",a.type,b.type],
+  ["Tourism profile",a.tourism,b.tourism],
+  ["Business opportunities",a.opportunity,b.opportunity],
+  ["Visitor profile",a.visitors,b.visitors],
+  ["Market themes",a.trend,b.trend],
+  ["Research risks",a.risks,b.risks],
+  ["Editorial opportunity index",a.score+"/100",b.score+"/100"]
+ ];
+ $("comparison").innerHTML=`<table><thead><tr><th>Category</th><th>${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+}
+$("compare-btn").onclick=compareDestinations;
+populateCompare();compareDestinations();
+
+$("total-count").textContent=String(destinations.length).padStart(2,"0");
+$("year").textContent=new Date().getFullYear();
+saveFavorites();renderCards();
+
+// Map
+const travelMap=L.map("map",{scrollWheelZoom:false}).setView([23,35],2);
 window.travelMap=travelMap;
-
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
  maxZoom:18,
  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -527,90 +423,47 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
 
 destinations.forEach(d=>{
  const marker=L.marker([d.lat,d.lng]).addTo(travelMap);
- marker.bindPopup(`
-  <strong>${d.name}, ${d.country}</strong><br>
-  <span>${d.category}</span><br>
-  <a href="#destinations" class="map-profile" data-id="${d.id}">View destination profile →</a>
- `);
+ marker.bindPopup(`<strong>${d.name}, ${d.country}</strong><br>${d.type}<br><a href="#destinations" class="profile-map-link" data-id="${d.id}">Open destination profile →</a>`);
  marker.on("popupopen",()=>{
-  const link=document.querySelector(".map-profile");
-  if(link){
-   link.addEventListener("click",()=>{
-    setTimeout(()=>openDestination(d.id),100);
-   });
-  }
+  const link=document.querySelector(".profile-map-link");
+  if(link)link.onclick=()=>setTimeout(()=>openProfile(d.id),100);
  });
 });
 
-// Illustrative connections, not measured visitor flows
 const routes=[
  {from:"London",start:[51.5072,-0.1276],to:"Bangkok",end:[13.7563,100.5018]},
  {from:"Tokyo",start:[35.6762,139.6503],to:"Bali",end:[-8.4095,115.1889]},
  {from:"New York",start:[40.7128,-74.0060],to:"Rome",end:[41.9028,12.4964]},
  {from:"Singapore",start:[1.3521,103.8198],to:"Da Nang",end:[16.0544,108.2022]}
 ];
-
-routes.forEach(route=>{
- L.polyline([route.start,route.end],{
-  color:"#55ddc7",
-  weight:2.5,
-  opacity:.8,
-  dashArray:"7 9"
- }).addTo(travelMap).bindPopup(
-  route.from+" → "+route.to+"<br>Illustrative connection"
- );
+routes.forEach(r=>{
+ L.polyline([r.start,r.end],{color:"#55ddc7",weight:2.5,opacity:.8,dashArray:"7 9"}).addTo(travelMap)
+ .bindPopup(r.from+" → "+r.to+"<br>Illustrative connection");
 });
 
-// Destination finder
-function runFinder(){
- const input=document.getElementById("finder-input").value.toLowerCase().trim();
- const output=document.getElementById("finder-result");
-
- if(!input){
-  output.textContent="Enter a city, country, region or travel interest.";
-  return;
- }
-
- const keywordMap={
-  beach:["danang","bali","athens"],
-  beaches:["danang","bali","athens"],
-  island:["bali","manila"],
-  islands:["bali","manila"],
-  asia:["danang","bali","bangkok","manila"],
-  europe:["rome","athens"],
-  culture:["rome","athens","bangkok","manila"],
-  history:["rome","athens","manila"],
-  food:["bangkok","rome","danang"],
-  wellness:["bali"],
-  mediterranean:["athens","rome"],
-  nature:["danang","bali"]
- };
-
- let matches=destinations.filter(d=>
-  (d.name+" "+d.country+" "+d.region+" "+d.tags.join(" ")+" "+d.category)
-  .toLowerCase().includes(input)
- );
-
- if(matches.length===0 && keywordMap[input]){
-  matches=destinations.filter(d=>keywordMap[input].includes(d.id));
- }
-
- if(matches.length){
-  output.innerHTML="<strong>Suggested destinations:</strong> "+
-   matches.map(d=>`${d.emoji} ${d.name}, ${d.country}`).join(" · ");
-  if(matches.length===1){
-   travelMap.setView([matches[0].lat,matches[0].lng],5);
+// Editorial chart: scores are demo values, not official data.
+new Chart($("opportunity-chart"),{
+ type:"bar",
+ data:{
+  labels:destinations.map(d=>d.name),
+  datasets:[{
+   label:"Illustrative opportunity index",
+   data:destinations.map(d=>d.score),
+   backgroundColor:"rgba(85,221,199,.65)",
+   borderColor:"#55ddc7",
+   borderWidth:1,
+   borderRadius:5
+  }]
+ },
+ options:{
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{labels:{color:"#cbd5e1"}}},
+  scales:{
+   x:{ticks:{color:"#91a1b8"},grid:{color:"rgba(255,255,255,.05)"}},
+   y:{beginAtZero:true,max:100,ticks:{color:"#91a1b8"},grid:{color:"rgba(255,255,255,.07)"}}
   }
- }else{
-  output.textContent="No match in the current destination database. Try Asia, Europe, beaches, culture, food, wellness or a city name.";
  }
-}
-
-document.getElementById("finder-button").addEventListener("click",runFinder);
-document.getElementById("finder-input").addEventListener("keydown",event=>{
- if(event.key==="Enter")runFinder();
 });
 </script>
-
 </body>
 </html>
