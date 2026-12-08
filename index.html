@@ -178,5 +178,54 @@ if(!q){result.textContent='Please enter an interest first.';return;}
 result.innerHTML='<strong>Suggested research directions for: '+q.replace(/[&<>"']/g,'')+'</strong><br>1. Identify visitor demand and seasonality.<br>2. Compare local competition and prices.<br>3. Evaluate customer segments.<br>4. Check local regulations and operating costs.<br><br><span style="color:#a8b8c9">These are research suggestions, not verified investment recommendations.</span>';
 }
 </script>
+  
+<section id="global-map">
+<style>
+#global-map {background:#0b1929;color:white;padding:55px 7%}
+#global-map .map-wrap{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+#global-map .world{background:#132940;border:1px solid #34516b;border-radius:14px;padding:20px;min-height:330px}
+#global-map .places{display:grid;gap:10px}
+#global-map .place{background:#19324b;border:1px solid #34516b;color:white;padding:14px;border-radius:9px;text-align:left;cursor:pointer}
+#global-map .place:hover{border-color:#53d6c5}
+#global-map .place strong{color:#53d6c5}
+#global-map .map-note{color:#9eb2c6;font-size:13px}
+#global-map svg{width:100%;height:auto}
+#global-map .dot{fill:#53d6c5;stroke:white;stroke-width:2;cursor:pointer}
+#global-map .dot:hover{fill:#ffcf70}
+#global-map #map-info{margin-top:15px;background:#19324b;padding:15px;border-radius:9px;color:#c8d8e8}
+@media(max-width:750px){#global-map .map-wrap{grid-template-columns:1fr}}
+</style>
+<h2>Global Tourism Map</h2>
+<p class="map-note">Explore important tourism destinations around the world.</p>
+<div class="map-wrap">
+<div class="world">
+<svg viewBox="0 0 800 400" role="img" aria-label="Illustrative world map with tourism destination markers">
+<path fill="#25435b" d="M65 100 L100 65 165 45 220 70 250 110 220 145 180 160 155 205 115 190 90 150Z M220 210 L265 220 280 270 255 340 230 300Z M355 75 L410 50 470 70 485 110 450 135 430 180 390 155 370 115Z M430 190 L485 180 510 230 490 300 455 325 430 270Z M500 75 L570 50 660 75 730 125 690 165 620 150 590 185 545 150 500 125Z M650 225 L710 215 745 250 720 295 680 285Z"/>
+<circle class="dot" cx="470" cy="135" r="9" onclick="showTravel('Da Nang, Vietnam','Coastal destination with beach tourism and hospitality opportunities.')"/>
+<circle class="dot" cx="520" cy="175" r="9" onclick="showTravel('Bali, Indonesia','Island tourism, resorts and visitor experiences.')"/>
+<circle class="dot" cx="490" cy="130" r="7" onclick="showTravel('Bangkok, Thailand','Major urban tourism and international travel hub.')"/>
+<circle class="dot" cx="410" cy="105" r="7" onclick="showTravel('Greece','Mediterranean coastal and cultural tourism.')"/>
+<circle class="dot" cx="390" cy="95" r="7" onclick="showTravel('Italy','Cultural tourism, gastronomy and heritage.')"/>
+<circle class="dot" cx="170" cy="125" r="7" onclick="showTravel('North America','Large international tourism and city travel market.')"/>
+<circle class="dot" cx="590" cy="170" r="7" onclick="showTravel('Philippines','Island and adventure tourism.')"/>
+</svg>
+<p class="map-note">Illustrative destination map – markers are approximate.</p>
+<div id="map-info">Select a destination marker or a location on the right.</div>
+</div>
+<div class="places">
+<button class="place" onclick="showTravel('Da Nang, Vietnam','Coastal tourism and hospitality opportunities.')"><strong>01</strong> · Da Nang</button>
+<button class="place" onclick="showTravel('Bali, Indonesia','Island tourism and resort market.')"><strong>02</strong> · Bali</button>
+<button class="place" onclick="showTravel('Bangkok, Thailand','Urban tourism and international visitors.')"><strong>03</strong> · Bangkok</button>
+<button class="place" onclick="showTravel('Greece','Coastal and cultural tourism.')"><strong>04</strong> · Greece</button>
+<button class="place" onclick="showTravel('Italy','Cultural and gastronomy tourism.')"><strong>05</strong> · Italy</button>
+<button class="place" onclick="showTravel('Philippines','Island tourism and adventure travel.')"><strong>06</strong> · Philippines</button>
+</div>
+</div>
+<script>
+function showTravel(name,description){
+document.getElementById('map-info').innerHTML='<strong style="color:#53d6c5">'+name+'</strong><br>'+description;
+}
+</script>
+</section>
 </body>
 </html>
