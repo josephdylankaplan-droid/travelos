@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelOS | Global Tourism Intelligence</title>
+<meta name="description" content="Discover emerging tourism destinations and global travel opportunities with TravelOS AI.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#f4f7fb;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364a}
+.logo{font-size:25px;font-weight:800;color:#53d6c5}
+nav a{color:#c6d1df;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{padding:90px 7% 70px;background:linear-gradient(120deg,#10283d,#0b1728 70%)}
+.tag{color:#53d6c5;font-size:13px;letter-spacing:3px}
+h1{font-size:clamp(38px,6vw,70px);max-width:850px;line-height:1.08;margin:22px 0}
+.hero p{color:#b6c5d5;font-size:18px;max-width:620px;line-height:1.7}
+.search{display:flex;max-width:650px;margin-top:30px;gap:10px}
+input{flex:1;min-width:0;padding:16px;border-radius:8px;border:1px solid #40536a;background:#13253a;color:white;font-size:15px}
+button{background:#53d6c5;color:#071722;border:0;border-radius:8px;padding:15px 22px;font-weight:bold;cursor:pointer}
+button:hover{background:#80eadb}
+section{padding:55px 7%}
+h2{font-size:30px;margin:0 0 12px}
+.sub{color:#98aabd;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat,.card,.panel{background:#122238;border:1px solid #263b53;border-radius:13px;padding:22px}
+.stat strong{display:block;font-size:30px;color:#53d6c5;margin-bottom:8px}
+.stat span,.muted{color:#a8b8c9;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:0;overflow:hidden}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-content{padding:19px}
+.card h3{margin:0 0 9px;font-size:20px}
+.card p{color:#a8b8c9;line-height:1.5;font-size:14px}
+.growth{color:#53d6c5;font-weight:bold;font-size:13px}
+.panel{padding:28px}
+.panel input{width:100%;margin:12px 0}
+#result{margin-top:18px;color:#53d6c5;line-height:1.7}
+footer{padding:35px 7%;border-top:1px solid #26364a;color:#899bad;font-size:13px}
+@media(max-width:750px){
+nav{display:none}
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+.hero{padding-top:60px}
+.search{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TravelOS.</div>
+<nav>
+<a href="#destinations">Destinations</a>
+<a href="#intelligence">AI Intelligence</a>
+<a href="#business">Business</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="tag">GLOBAL TOURISM INTELLIGENCE</div>
+<h1>Discover Where the World Is Going.</h1>
+<p>Explore emerging destinations, understand tourism trends and discover new business opportunities around the world.</p>
+<div class="search">
+<input id="searchInput" placeholder="Search a country or destination...">
+<button onclick="searchDestination()">Explore</button>
+</div>
+</div>
+
+<section>
+<h2>Global Tourism Dashboard</h2>
+<p class="sub">Your starting point for understanding the tourism economy.</p>
+<div class="stats">
+<div class="stat"><strong>Global</strong><span>Tourism coverage</span></div>
+<div class="stat"><strong>24/7</strong><span>Intelligence platform</span></div>
+<div class="stat"><strong>AI</strong><span>Destination discovery</span></div>
+<div class="stat"><strong>5</strong><span>Initial markets</span></div>
+</div>
+</section>
+
+<section id="destinations">
+<h2>Explore Destinations</h2>
+<p class="sub">Discover attractive tourism locations around the world.</p>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800" alt="Da Nang Vietnam">
+<div class="card-content">
+<h3>Da Nang, Vietnam</h3>
+<p>Coastal tourism, hospitality and emerging travel infrastructure.</p>
+<div class="growth">Asia Pacific · Beach Tourism</div>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali Indonesia">
+<div class="card-content">
+<h3>Bali, Indonesia</h3>
+<p>International visitors, resorts and experience-based tourism.</p>
+<div class="growth">Southeast Asia · Lifestyle</div>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800" alt="Bangkok Thailand">
+<div class="card-content">
+<h3>Bangkok, Thailand</h3>
+<p>Urban travel, food culture and international tourism.</p>
+<div class="growth">Southeast Asia · City Tourism</div>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800" alt="Philippines">
+<div class="card-content">
+<h3>Philippines</h3>
+<p>Island destinations and adventure travel opportunities.</p>
+<div class="growth">Southeast Asia · Island Tourism</div>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800" alt="Italy">
+<div class="card-content">
+<h3>Italy</h3>
+<p>Culture, gastronomy and premium travel experiences.</p>
+<div class="growth">Europe · Cultural Tourism</div>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Greece">
+<div class="card-content">
+<h3>Greece</h3>
+<p>Coastal destinations, hospitality and seasonal travel.</p>
+<div class="growth">Europe · Coastal Tourism</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="intelligence">
+<h2>AI Destination Finder</h2>
+<p class="sub">Explore destinations based on your interests.</p>
+<div class="panel">
+<label for="interest">What kind of tourism opportunity are you looking for?</label>
+<input id="interest" placeholder="Example: beach tourism, hotels, investment">
+<button onclick="findOpportunity()">Find Opportunities</button>
+<div id="result"></div>
+</div>
+</section>
+
+<section id="business">
+<h2>Business Intelligence</h2>
+<p class="sub">A platform for tourism entrepreneurs, investors and travel businesses.</p>
+<div class="grid">
+<div class="panel"><h3>Destination Radar</h3><p class="muted">Discover destinations worth monitoring.</p></div>
+<div class="panel"><h3>Tourist Flow</h3><p class="muted">Understand visitor movements and source markets.</p></div>
+<div class="panel"><h3>Opportunity Finder</h3><p class="muted">Explore hotel, restaurant and travel service opportunities.</p></div>
+</div>
+</section>
+
+<footer>
+<div class="logo">TravelOS.</div>
+<p>Global Tourism Intelligence Platform</p>
+<p>© 2026 TravelOS. All rights reserved.</p>
+<p>Research and discovery prototype. Market indicators are illustrative, not live statistics.</p>
+</footer>
+
+<script>
+function searchDestination(){
+const q=document.getElementById('searchInput').value.trim();
+if(!q){alert('Please enter a destination.');return;}
+const cards=[...document.querySelectorAll('.card')];
+const matches=cards.filter(c=>c.innerText.toLowerCase().includes(q.toLowerCase()));
+cards.forEach(c=>c.style.display=matches.includes(c)?'block':'none');
+document.getElementById('destinations').scrollIntoView({behavior:'smooth'});
+if(!matches.length) alert('No matching destination in this demo. Try Vietnam, Bali, Thailand, Italy or Greece.');
+}
+function findOpportunity(){
+const q=document.getElementById('interest').value.trim();
+const result=document.getElementById('result');
+if(!q){result.textContent='Please enter an interest first.';return;}
+result.innerHTML='<strong>Suggested research directions for: '+q.replace(/[&<>"']/g,'')+'</strong><br>1. Identify visitor demand and seasonality.<br>2. Compare local competition and prices.<br>3. Evaluate customer segments.<br>4. Check local regulations and operating costs.<br><br><span style="color:#a8b8c9">These are research suggestions, not verified investment recommendations.</span>';
+}
+</script>
+</body>
+</html>
