@@ -222,6 +222,22 @@ const destinations=[
 ];
 
 destinations.forEach(function(place){
+  const touristRoutes = [
+  {from:"London", start:[51.5072,-0.1276], to:"Bangkok", end:[13.7563,100.5018]},
+  {from:"Tokyo", start:[35.6762,139.6503], to:"Bali", end:[-8.4095,115.1889]},
+  {from:"New York", start:[40.7128,-74.0060], to:"Rome", end:[41.9028,12.4964]},
+  {from:"Singapore", start:[1.3521,103.8198], to:"Da Nang", end:[16.0544,108.2022]}
+];
+
+touristRoutes.forEach(function(route){
+  L.polyline([route.start, route.end], {
+    color:"#53d6c5",
+    weight:3,
+    opacity:0.8,
+    dashArray:"8, 8"
+  }).addTo(travelMap)
+    .bindPopup(route.from + " → " + route.to + "<br>Illustrative tourism connection");
+});
 L.marker([place[1],place[2]])
 .addTo(travelMap)
 .bindPopup("<b>"+place[0]+"</b>");
