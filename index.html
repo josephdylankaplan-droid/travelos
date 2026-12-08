@@ -1,248 +1,423 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TravelOS | Global Tourism Intelligence</title>
-<meta name="description" content="Discover emerging tourism destinations and global travel opportunities with TravelOS AI.">
+<title>TravelOS — Global Travel Intelligence</title>
+<meta name="description" content="Discover emerging destinations and explore global tourism connections with TravelOS.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
+:root {
+  --bg:#080d18;
+  --panel:#101a2b;
+  --panel2:#142238;
+  --text:#f3f7ff;
+  --muted:#8d9bb2;
+  --line:rgba(255,255,255,.09);
+  --mint:#53d6c5;
+  --blue:#6c9cff;
+  --purple:#a58bff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#081321;color:#f4f7fb;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364a}
-.logo{font-size:25px;font-weight:800;color:#53d6c5}
-nav a{color:#c6d1df;text-decoration:none;margin-left:25px;font-size:14px}
-.hero{padding:90px 7% 70px;background:linear-gradient(120deg,#10283d,#0b1728 70%)}
-.tag{color:#53d6c5;font-size:13px;letter-spacing:3px}
-h1{font-size:clamp(38px,6vw,70px);max-width:850px;line-height:1.08;margin:22px 0}
-.hero p{color:#b6c5d5;font-size:18px;max-width:620px;line-height:1.7}
-.search{display:flex;max-width:650px;margin-top:30px;gap:10px}
-input{flex:1;min-width:0;padding:16px;border-radius:8px;border:1px solid #40536a;background:#13253a;color:white;font-size:15px}
-button{background:#53d6c5;color:#071722;border:0;border-radius:8px;padding:15px 22px;font-weight:bold;cursor:pointer}
-button:hover{background:#80eadb}
-section{padding:55px 7%}
-h2{font-size:30px;margin:0 0 12px}
-.sub{color:#98aabd;margin-bottom:28px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.stat,.card,.panel{background:#122238;border:1px solid #263b53;border-radius:13px;padding:22px}
-.stat strong{display:block;font-size:30px;color:#53d6c5;margin-bottom:8px}
-.stat span,.muted{color:#a8b8c9;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{padding:0;overflow:hidden}
-.card img{width:100%;height:190px;object-fit:cover}
-.card-content{padding:19px}
-.card h3{margin:0 0 9px;font-size:20px}
-.card p{color:#a8b8c9;line-height:1.5;font-size:14px}
-.growth{color:#53d6c5;font-weight:bold;font-size:13px}
-.panel{padding:28px}
-.panel input{width:100%;margin:12px 0}
-#result{margin-top:18px;color:#53d6c5;line-height:1.7}
-#global-map{background:#0b1929}
-#travel-map{height:520px;width:100%;max-width:1200px;margin:25px auto;border-radius:15px;z-index:1}
-.map-note{text-align:center;color:#9eb2c6;font-size:13px}
-footer{padding:35px 7%;border-top:1px solid #26364a;color:#899bad;font-size:13px}
-@media(max-width:750px){
-nav{display:none}
-.stats{grid-template-columns:repeat(2,1fr)}
-.grid{grid-template-columns:1fr}
-.hero{padding-top:60px}
-.search{flex-direction:column}
-#travel-map{height:420px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(8,13,24,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:24px;font-weight:700;letter-spacing:-1px;
+}
+.logo span{color:var(--mint)}
+.navlinks{display:flex;gap:27px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:var(--mint)}
+.nav-cta,.primary-btn{
+  background:var(--mint);color:#07151a;
+  border:0;border-radius:9px;padding:12px 18px;
+  font-weight:800;cursor:pointer;
+}
+.hero{padding:88px 0 60px}
+.eyebrow{
+  color:var(--mint);font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+h1{
+  max-width:850px;font-size:clamp(42px,7vw,76px);
+  line-height:1.04;letter-spacing:-3px;margin:20px 0;
+}
+.gradient{
+  background:linear-gradient(90deg,var(--mint),#80aaff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:650px;color:var(--muted);font-size:18px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.secondary-btn{
+  border:1px solid var(--line);border-radius:9px;
+  padding:12px 18px;color:var(--text);font-weight:700;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin:35px 0 60px;
+}
+.stat,.panel,.destination-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;
+}
+.stat{padding:20px}
+.stat strong{display:block;font:700 27px 'Space Grotesk';}
+.stat span{color:var(--muted);font-size:13px}
+.section{padding:48px 0}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:20px;margin-bottom:24px;
+}
+.section h2{font-size:32px;margin:8px 0}
+.section-desc{color:var(--muted);line-height:1.6;max-width:650px}
+.panel{padding:22px}
+.map-panel{padding:12px}
+#travel-map{
+  height:510px;width:100%;border-radius:12px;
+  background:#101a2b;z-index:1;
+}
+.map-note{font-size:12px;color:var(--muted);padding:12px 8px 2px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#142238;color:#f3f7ff}
+.leaflet-popup-content{font-family:'DM Sans',sans-serif}
+.destination-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.destination-card{overflow:hidden;transition:.2s}
+.destination-card:hover{transform:translateY(-4px);border-color:rgba(83,214,197,.5)}
+.destination-visual{
+  height:150px;display:flex;align-items:center;justify-content:center;
+  font-size:58px;background:linear-gradient(135deg,#16384b,#172440);
+}
+.destination-card:nth-child(2) .destination-visual{background:linear-gradient(135deg,#26483d,#152c3c)}
+.destination-card:nth-child(3) .destination-visual{background:linear-gradient(135deg,#513b29,#22213b)}
+.destination-card:nth-child(4) .destination-visual{background:linear-gradient(135deg,#283e67,#172440)}
+.destination-card:nth-child(5) .destination-visual{background:linear-gradient(135deg,#4b354e,#172440)}
+.destination-card:nth-child(6) .destination-visual{background:linear-gradient(135deg,#4c4930,#172440)}
+.destination-info{padding:18px}
+.destination-info h3{margin:0 0 7px;font-size:19px}
+.destination-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.tag{
+  display:inline-block;margin-top:14px;padding:6px 9px;
+  border-radius:20px;background:rgba(83,214,197,.1);
+  color:var(--mint);font-size:11px;font-weight:700;
+}
+.finder{
+  display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:20px;
+}
+.finder input{
+  min-width:0;background:#0a1322;border:1px solid var(--line);
+  color:white;border-radius:9px;padding:15px;
+  outline:none;
+}
+.finder input:focus{border-color:var(--mint)}
+.result{
+  margin-top:15px;color:var(--mint);font-size:14px;
+  line-height:1.6;min-height:24px;
+}
+.intel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.intel-card{padding:22px}
+.intel-icon{font-size:25px}
+.intel-card h3{font-size:18px;margin:14px 0 8px}
+.intel-card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+footer{
+  border-top:1px solid var(--line);padding:35px 0;
+  color:var(--muted);font-size:13px;margin-top:45px;
+}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){
+  .navlinks{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .destination-grid{grid-template-columns:repeat(2,1fr)}
+  .intel-grid{grid-template-columns:1fr}
+  #travel-map{height:400px}
+}
+@media(max-width:520px){
+  .hero{padding-top:60px}
+  h1{letter-spacing:-2px}
+  .destination-grid{grid-template-columns:1fr}
+  .section-head{display:block}
+  .finder{grid-template-columns:1fr}
+  .nav-cta{padding:10px 12px;font-size:12px}
+  #travel-map{height:340px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-<div class="logo">TravelOS.</div>
-<nav>
-<a href="#destinations">Destinations</a>
-<a href="#intelligence">AI Intelligence</a>
-<a href="#business">Business</a>
-<a href="#global-map">World Map</a>
-</nav>
+  <div class="container nav">
+    <a class="logo" href="#">Travel<span>OS</span></a>
+    <nav class="navlinks">
+      <a href="#map">Global Map</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#finder">AI Finder</a>
+      <a href="#intelligence">Intelligence</a>
+    </nav>
+    <a class="nav-cta" href="#finder">Explore Now ↗</a>
+  </div>
 </header>
 
-<div class="hero">
-<div class="tag">GLOBAL TOURISM INTELLIGENCE</div>
-<h1>Discover Where the World Is Going.</h1>
-<p>Explore emerging destinations, understand tourism trends and discover new business opportunities around the world.</p>
-<div class="search">
-<input id="searchInput" placeholder="Search a country or destination...">
-<button onclick="searchDestination()">Explore</button>
-</div>
-</div>
+<main>
+<section class="container hero">
+  <div class="eyebrow">Global tourism intelligence platform</div>
+  <h1>See where the world is <span class="gradient">travelling next.</span></h1>
+  <p>
+    Discover emerging destinations, explore international tourism connections
+    and identify the places shaping tomorrow's travel economy.
+  </p>
+  <div class="hero-actions">
+    <a class="primary-btn" href="#map">Explore Global Map</a>
+    <a class="secondary-btn" href="#destinations">Discover Destinations</a>
+  </div>
 
-<section>
-<h2>Global Tourism Dashboard</h2>
-<p class="sub">Your starting point for understanding the tourism economy.</p>
-<div class="stats">
-<div class="stat"><strong>Global</strong><span>Tourism coverage</span></div>
-<div class="stat"><strong>24/7</strong><span>Intelligence platform</span></div>
-<div class="stat"><strong>AI</strong><span>Destination discovery</span></div>
-<div class="stat"><strong>5</strong><span>Initial markets</span></div>
-</div>
+  <div class="stats">
+    <div class="stat"><strong>6</strong><span>Featured destinations</span></div>
+    <div class="stat"><strong>4</strong><span>Illustrative connections</span></div>
+    <div class="stat"><strong>3</strong><span>Regions represented</span></div>
+    <div class="stat"><strong>24/7</strong><span>Explore the platform</span></div>
+  </div>
 </section>
 
-<section id="destinations">
-<h2>Explore Destinations</h2>
-<p class="sub">Discover attractive tourism locations around the world.</p>
-
-<div class="grid">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800" alt="Da Nang Vietnam">
-<div class="card-content">
-<h3>Da Nang, Vietnam</h3>
-<p>Coastal tourism, hospitality and emerging travel infrastructure.</p>
-<div class="growth">Asia Pacific · Beach Tourism</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali Indonesia">
-<div class="card-content">
-<h3>Bali, Indonesia</h3>
-<p>International visitors, resorts and experience-based tourism.</p>
-<div class="growth">Southeast Asia · Lifestyle</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800" alt="Bangkok Thailand">
-<div class="card-content">
-<h3>Bangkok, Thailand</h3>
-<p>Urban travel, food culture and international tourism.</p>
-<div class="growth">Southeast Asia · City Tourism</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800" alt="Philippines">
-<div class="card-content">
-<h3>Philippines</h3>
-<p>Island destinations and adventure travel opportunities.</p>
-<div class="growth">Southeast Asia · Island Tourism</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800" alt="Italy">
-<div class="card-content">
-<h3>Italy</h3>
-<p>Culture, gastronomy and premium travel experiences.</p>
-<div class="growth">Europe · Cultural Tourism</div>
-</div>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800" alt="Greece">
-<div class="card-content">
-<h3>Greece</h3>
-<p>Coastal destinations, hospitality and seasonal travel.</p>
-<div class="growth">Europe · Coastal Tourism</div>
-</div>
-</div>
-
-</div>
+<section class="container section" id="map">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Explore the world</div>
+      <h2>Global Travel Map</h2>
+      <p class="section-desc">Explore featured destinations and illustrative international travel connections.</p>
+    </div>
+  </div>
+  <div class="panel map-panel">
+    <div id="travel-map"></div>
+    <div class="map-note">
+      Map connections are illustrative examples, not live passenger traffic or verified tourist-flow statistics.
+      Map tiles © OpenStreetMap contributors.
+    </div>
+  </div>
 </section>
 
-<section id="intelligence">
-<h2>AI Destination Finder</h2>
-<p class="sub">Explore destinations based on your interests.</p>
-<div class="panel">
-<label for="interest">What kind of tourism opportunity are you looking for?</label>
-<input id="interest" placeholder="Example: beach tourism, hotels, investment">
-<button onclick="findOpportunity()">Find Opportunities</button>
-<div id="result"></div>
-</div>
+<section class="container section" id="destinations">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Where to go</div>
+      <h2>Featured Destinations</h2>
+      <p class="section-desc">A selection of established and emerging travel destinations across the world.</p>
+    </div>
+  </div>
+
+  <div class="destination-grid">
+    <article class="destination-card">
+      <div class="destination-visual">🏝️</div>
+      <div class="destination-info">
+        <h3>Da Nang, Vietnam</h3>
+        <p>Coastal city, beaches, food culture and a growing international visitor scene.</p>
+        <span class="tag">Southeast Asia</span>
+      </div>
+    </article>
+    <article class="destination-card">
+      <div class="destination-visual">🌴</div>
+      <div class="destination-info">
+        <h3>Bali, Indonesia</h3>
+        <p>Island tourism, nature, wellness and a well-known international travel community.</p>
+        <span class="tag">Island destination</span>
+      </div>
+    </article>
+    <article class="destination-card">
+      <div class="destination-visual">🌆</div>
+      <div class="destination-info">
+        <h3>Bangkok, Thailand</h3>
+        <p>A major urban destination with food, culture, shopping and regional connections.</p>
+        <span class="tag">Global city</span>
+      </div>
+    </article>
+    <article class="destination-card">
+      <div class="destination-visual">🌊</div>
+      <div class="destination-info">
+        <h3>Manila, Philippines</h3>
+        <p>A large metropolitan gateway to the Philippines and its island destinations.</p>
+        <span class="tag">City gateway</span>
+      </div>
+    </article>
+    <article class="destination-card">
+      <div class="destination-visual">🏛️</div>
+      <div class="destination-info">
+        <h3>Rome, Italy</h3>
+        <p>History, architecture, food and one of Europe's best-known cultural destinations.</p>
+        <span class="tag">European heritage</span>
+      </div>
+    </article>
+    <article class="destination-card">
+      <div class="destination-visual">☀️</div>
+      <div class="destination-info">
+        <h3>Athens, Greece</h3>
+        <p>Ancient heritage, Mediterranean lifestyle and access to Greek island travel.</p>
+        <span class="tag">Mediterranean</span>
+      </div>
+    </article>
+  </div>
 </section>
 
-<section id="business">
-<h2>Business Intelligence</h2>
-<p class="sub">A platform for tourism entrepreneurs, investors and travel businesses.</p>
-<div class="grid">
-<div class="panel"><h3>Destination Radar</h3><p class="muted">Discover destinations worth monitoring.</p></div>
-<div class="panel"><h3>Tourist Flow</h3><p class="muted">Understand visitor movements and source markets.</p></div>
-<div class="panel"><h3>Opportunity Finder</h3><p class="muted">Explore hotel, restaurant and travel service opportunities.</p></div>
-</div>
+<section class="container section" id="finder">
+  <div class="panel">
+    <div class="eyebrow">Discover your next destination</div>
+    <h2>AI Destination Finder</h2>
+    <p class="section-desc">
+      Enter a destination or travel interest to explore matching places in this demo.
+    </p>
+    <div class="finder">
+      <input id="destination-input" type="text" placeholder="Try: beaches, Asia, culture, Vietnam...">
+      <button class="primary-btn" onclick="findDestination()">Find destinations</button>
+    </div>
+    <div class="result" id="finder-result" aria-live="polite"></div>
+  </div>
 </section>
 
-<section id="global-map">
-<h2 style="text-align:center">Global Tourism Map</h2>
-<p class="map-note">Explore popular tourism destinations around the world.</p>
-<div id="travel-map"></div>
-<p class="map-note">Map data © OpenStreetMap contributors. Markers show selected destinations, not live tourist flows.</p>
+<section class="container section" id="intelligence">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Travel market insights</div>
+      <h2>Tourism Intelligence</h2>
+      <p class="section-desc">Tools and information areas for exploring travel markets and destination opportunities.</p>
+    </div>
+  </div>
+
+  <div class="intel-grid">
+    <div class="panel intel-card">
+      <div class="intel-icon">🌍</div>
+      <h3>Destination Discovery</h3>
+      <p>Explore cities and regions, compare their travel appeal and discover new places to investigate.</p>
+    </div>
+    <div class="panel intel-card">
+      <div class="intel-icon">📍</div>
+      <h3>Geographic Connections</h3>
+      <p>Visualize example connections between international gateways and selected destinations.</p>
+    </div>
+    <div class="panel intel-card">
+      <div class="intel-icon">📊</div>
+      <h3>Market Intelligence</h3>
+      <p>A foundation for future tourism data, market research, visitor trends and business insights.</p>
+    </div>
+  </div>
 </section>
+</main>
 
 <footer>
-<div class="logo">TravelOS.</div>
-<p>Global Tourism Intelligence Platform</p>
-<p>© 2026 TravelOS. All rights reserved.</p>
-<p>Research and discovery prototype. Market indicators are illustrative, not live statistics.</p>
+  <div class="container footer-inner">
+    <div><strong class="logo">Travel<span>OS</span></strong><br>Global Travel Intelligence</div>
+    <div>Explore destinations. Understand travel. Discover opportunities.</div>
+    <div>© 2026 TravelOS</div>
+  </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-function searchDestination(){
-const q=document.getElementById('searchInput').value.trim();
-if(!q){alert('Please enter a destination.');return;}
-const cards=[...document.querySelectorAll('.card')];
-const matches=cards.filter(c=>c.innerText.toLowerCase().includes(q.toLowerCase()));
-cards.forEach(c=>c.style.display=matches.includes(c)?'block':'none');
-document.getElementById('destinations').scrollIntoView({behavior:'smooth'});
-if(!matches.length) alert('No matching destination in this demo. Try Vietnam, Bali, Thailand, Italy or Greece.');
-}
-
-function findOpportunity(){
-const q=document.getElementById('interest').value.trim();
-const result=document.getElementById('result');
-if(!q){result.textContent='Please enter an interest first.';return;}
-result.innerHTML='<strong>Suggested research directions for: '+q.replace(/[&<>"']/g,'')+'</strong><br>1. Identify visitor demand and seasonality.<br>2. Compare local competition and prices.<br>3. Evaluate customer segments.<br>4. Check local regulations and operating costs.<br><br><span style="color:#a8b8c9">These are research suggestions, not verified investment recommendations.</span>';
-}
-
-const travelMap=L.map('travel-map').setView([20,30],2);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-attribution:'&copy; OpenStreetMap contributors',
-maxZoom:18
-}).addTo(travelMap);
-
-const destinations=[
-["Da Nang, Vietnam",16.0544,108.2022],
-["Bali, Indonesia",-8.4095,115.1889],
-["Bangkok, Thailand",13.7563,100.5018],
-["Manila, Philippines",14.5995,120.9842],
-["Rome, Italy",41.9028,12.4964],
-["Athens, Greece",37.9838,23.7275]
+const destinations = [
+  ["Da Nang, Vietnam",16.0544,108.2022],
+  ["Bali, Indonesia",-8.4095,115.1889],
+  ["Bangkok, Thailand",13.7563,100.5018],
+  ["Manila, Philippines",14.5995,120.9842],
+  ["Rome, Italy",41.9028,12.4964],
+  ["Athens, Greece",37.9838,23.7275]
 ];
 
+const travelMap = L.map("travel-map").setView([20,30],2);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom:19
+}).addTo(travelMap);
+
+// Destination markers
 destinations.forEach(function(place){
-  const touristRoutes = [
-  {from:"London", start:[51.5072,-0.1276], to:"Bangkok", end:[13.7563,100.5018]},
-  {from:"Tokyo", start:[35.6762,139.6503], to:"Bali", end:[-8.4095,115.1889]},
-  {from:"New York", start:[40.7128,-74.0060], to:"Rome", end:[41.9028,12.4964]},
-  {from:"Singapore", start:[1.3521,103.8198], to:"Da Nang", end:[16.0544,108.2022]}
+  L.marker([place[1],place[2]])
+    .addTo(travelMap)
+    .bindPopup("<b>"+place[0]+"</b>");
+});
+
+// Illustrative connections, not live tourism-flow data
+const touristRoutes = [
+  {from:"London",start:[51.5072,-0.1276],to:"Bangkok",end:[13.7563,100.5018]},
+  {from:"Tokyo",start:[35.6762,139.6503],to:"Bali",end:[-8.4095,115.1889]},
+  {from:"New York",start:[40.7128,-74.0060],to:"Rome",end:[41.9028,12.4964]},
+  {from:"Singapore",start:[1.3521,103.8198],to:"Da Nang",end:[16.0544,108.2022]}
 ];
 
 touristRoutes.forEach(function(route){
-  L.polyline([route.start, route.end], {
+  L.polyline([route.start,route.end],{
     color:"#53d6c5",
     weight:3,
-    opacity:0.8,
+    opacity:0.9,
     dashArray:"8, 8"
   }).addTo(travelMap)
-    .bindPopup(route.from + " → " + route.to + "<br>Illustrative tourism connection");
+    .bindPopup(route.from+" → "+route.to+"<br>Illustrative tourism connection");
 });
-L.marker([place[1],place[2]])
-.addTo(travelMap)
-.bindPopup("<b>"+place[0]+"</b>");
+
+// Simple destination finder demo
+function findDestination(){
+  const input = document.getElementById("destination-input").value.trim().toLowerCase();
+  const result = document.getElementById("finder-result");
+
+  if(!input){
+    result.textContent = "Please enter a destination or travel interest.";
+    return;
+  }
+
+  const matches = destinations.filter(function(place){
+    return place[0].toLowerCase().includes(input);
+  });
+
+  if(matches.length){
+    result.textContent = "Matching destinations: " + matches.map(p=>p[0]).join(", ");
+    const first = matches[0];
+    travelMap.setView([first[1],first[2]],5);
+    return;
+  }
+
+  const categories = {
+    beach:["Da Nang, Vietnam","Bali, Indonesia","Athens, Greece"],
+    beaches:["Da Nang, Vietnam","Bali, Indonesia","Athens, Greece"],
+    asia:["Da Nang, Vietnam","Bali, Indonesia","Bangkok, Thailand","Manila, Philippines"],
+    culture:["Rome, Italy","Athens, Greece","Bangkok, Thailand"],
+    history:["Rome, Italy","Athens, Greece"],
+    island:["Bali, Indonesia","Manila, Philippines"],
+    vietnam:["Da Nang, Vietnam"],
+    food:["Bangkok, Thailand","Rome, Italy","Da Nang, Vietnam"]
+  };
+
+  const suggestions = categories[input];
+  if(suggestions){
+    result.textContent = "Suggested destinations: " + suggestions.join(", ");
+  }else{
+    result.textContent = "No exact match in this demo. Try beaches, Asia, culture, history, island, food or a listed city.";
+  }
+}
+
+document.getElementById("destination-input").addEventListener("keydown",function(event){
+  if(event.key==="Enter") findDestination();
 });
 </script>
-
 </body>
 </html>
